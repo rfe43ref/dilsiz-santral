@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Dilsiz Santral</title>
+<meta name="claude:search" content="Türkçe birinci şahıs 3D korku oyunu. Dağ başındaki eski bir telefon santralinde son geceyi geçir, bilgisayardaki tuhaf sitelerden altı parçalı kesme kodunu bul ve Hat 0’ı kes. Kapıya, cama, karanlığa ve bahçeye gelen yaratıklardan korun. Yeşil duvar kâğıtlı, yağmurlu, fener ışığında karanlık bir görünümü var; telefonda dokunarak oynanır.">
+<meta name="description" content="Dağ başındaki telefon santralinin son gecesi. Hat 0 kimseye bağlı değil ama çalıyor.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#050506">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Dilsiz Santral">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="./stil.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+</head>
+<body>
+<canvas id="tuval" aria-label="Oyun görüntüsü"></canvas><div id="vin"></div><div id="kor"></div><div id="delik" hidden></div>
+<div id="hud" hidden>
+  <div id="saat"></div><div id="ari" hidden><svg viewBox="0 0 24 24" aria-label="Hat kesik"><path d="M5 4l4 1 1 4-2 2a12 12 0 0 0 5 5l2-2 4 1 1 4c-8 3-18-7-15-15zM14 3l7 7M21 3l-7 7"/></svg></div>
+  <button id="bDur" aria-label="Duraklat"></button>
+  <div id="cubuk"><div id="topuz"></div></div>
+  <div class="cbk" id="nfsK" hidden><i id="nfs"></i></div><div class="cbk" id="kolK" hidden><i id="kolB"></i></div>
+  <div id="alt" aria-live="polite" hidden></div><div id="bil" aria-live="polite"></div>
+  <div id="sag"><div id="eyl"></div><button id="bFen" aria-label="Fener"><i id="pil"></i></button></div>
+  <div id="mini" hidden></div>
+</div>
+<div id="pc" hidden><div id="pcUst"></div><div id="pcGov"></div><div id="pcSal" hidden></div><div id="pcMin" hidden></div></div>
+<div id="nem"></div>
+<div id="menu" hidden><h1>Dilsiz<br>Santral</h1><p>Hat 0 kimseye bağlı değil. Bu gece yine çalıyor.</p><div><button id="mDev" hidden></button><button id="mYen">Yeni gece</button></div></div>
+<div id="kart" hidden></div>
+<div id="yuk"><h1>Dilsiz Santral</h1><i id="yuz"></i></div>
+<script type="module" src="./main.js"></script>
+</body>
+</html>
