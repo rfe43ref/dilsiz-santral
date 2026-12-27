@@ -51,6 +51,7 @@ export function kur(sahne){
   const H=2.9,z=yz;
   // Dış kabuk
   duvar('x',6,-4,4,H,'tugla','kagit',[[-3.3,-.3,1,2.25],[1.72,2.68,0,2.12]],.2);duvar('z',-4,0,6,H,'kagit','tugla',[],.2);duvar('z',4,0,6,H,'tugla','kagit',[],.2);
+  engel(1.7,5.9,2.7,6.1); // ön kapıdan çıkılmaz
   duvar('x',0,-5,5,H,'kagit','siva',[[-.7,.7,0,2.3]]);
   duvar('z',-1,-6,0,H,'siva','beton',[[-3.5,-2.5,0,2.12]]);duvar('z',1,-6,0,H,'fayans','siva',[[-3.5,-2.5,0,2.12]]);
   duvar('x',-6,-5,5,H,'beton','tugla',[[-.5,.5,0,2.12]],.2);duvar('z',-5,-6,0,H,'beton','tugla',[],.2);duvar('z',5,-6,0,H,'tugla','fayans',[],.2);
