@@ -4,8 +4,7 @@ import * as S from './ses.js';
 import {Devre,Frekans,Sira} from './mini.js';
 const $=i=>document.getElementById(i),rs=(a,b)=>a+Math.random()*(b-a),ri=(a,b)=>Math.floor(rs(a,b+1)),sc=L=>L[Math.random()*L.length|0],kar=L=>{L=[...L];for(let i=L.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[L[i],L[j]]=[L[j],L[i]]}return L};
 const ses=(a,v=.5)=>S.cal(a,{v,y:0,r:.02});
-const YER=['metin','kaynak','resim','gizli','alt'];
-export const yeniGece=()=>{const L=kar(SITE.filter(s=>!s.o&&s.an!==0)).slice(0,6),y=kar([...YER,'metin']);return{coin:12,ank:L.map((s,i)=>({n:i+1,kod:String(ri(100,999)),site:s.id,yer:y[i]})),bul:{},urun:{},yolda:[],gez:{},saatli:{},mes:[],oku:0}};
+export const yeniGece=()=>{const S1=sc(SITE.filter(s=>!s.o&&!s.w&&s.an!==0));return{coin:12,ank:[1,2,3,4,5,6].map(n=>({n,kod:String(ri(100,999)),site:S1.id})),bul:{},urun:{},yolda:[],gez:{},saatli:{},mes:[],oku:0}};
 const SIM={göz:'<path d="M10 60q50-46 100 0q-50 46-100 0z"/><circle cx="60" cy="60" r="16"/><circle cx="60" cy="60" r="5"/>',saat:'<circle cx="60" cy="60" r="44"/><path d="M60 26v34l22 14M60 10v8M60 102v8"/>',zar:'<rect x="22" y="22" width="76" height="76"/><circle cx="42" cy="42" r="6"/><circle cx="78" cy="78" r="6"/><circle cx="60" cy="60" r="6"/>',dalga:'<path d="M6 60h18l8-32 14 64 14-78 14 70 10-38 6 14h24"/>',üçgen:'<path d="M60 14l48 86H12z"/><path d="M60 46v26M60 84v4"/>'};
 const IK={diz:'M4 5h16v14H4zM4 9h16',mar:'M3 8l9-4 9 4v9l-9 4-9-4zM3 8l9 4 9-4M12 12v9',san:'M5 4l4 1 1 4-2 2a12 12 0 0 0 5 5l2-2 4 1 1 4c-8 3-18-7-15-15z',mes:'M3 6h18v12H3zM3 6l9 7 9-7',alg:'M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0-18 0M12 12l6-5M12 12m-4 0a4 4 0 1 0 8 0a4 4 0 1 0-8 0',kap:'M6 6m-3 0a3 3 0 1 0 6 0a3 3 0 1 0-6 0M6 18m-3 0a3 3 0 1 0 6 0a3 3 0 1 0-6 0M8.500 8L20 18M8.500 16L20 6'};
 const UI={pil:'M3 8h15v8H3zM18 11h3v2h-3M7 12h5',kilit:'M4 10h13v4H4zM17 8h3v8h-3zM8 10V7',alg:IK.alg,sim:'M13 3L6 13h5l-1 8 8-11h-6z',fen:'M4 9h9v6H4zM13 9l5-3v12l-5-3M20 12h2',suz:'M4 5h16l-6 8v6l-4-2v-4z',ant:'M12 11v10M7 6a7 7 0 0 0 0 9M17 6a7 7 0 0 1 0 9M12 9a1.500 1.500 0 1 0 .1 0',buy:'M10 4a6 6 0 1 0 .1 0M14.500 14.500L20 20'};
@@ -13,7 +12,7 @@ const SI={defter:'M12 3a6 6 0 0 1 6 6v5l2 3H4l2-3V9a6 6 0 0 1 6-6zM10 20h4',saat
 const sv=p=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${p}"/></svg>`,GUC='M12 3v9M6.5 6.5a8 8 0 1 0 11 0',CIK='M5 5l14 14M19 5L5 19',GERI='M15 5l-7 7 7 7',APP=[['diz','Dizin'],['san','Santral'],['mar','Depo'],['mes','Mesajlar'],['alg','Algıç','algic'],['kap','Şifre']];
 export class Bilgisayar{
   constructor(o){this.o=o;this.k=$('pc');this.gir=-1;this.sifirla();this.k.addEventListener('click',e=>{const b=e.target.closest('[data-e]');if(!b||b.disabled)return;e.preventDefault();S.uyan();ses('mklik',.35);const[a,...p]=b.dataset.e.split('|');this[a]?.(...p)})}
-  sifirla(){this.mini?.bitir(null);this.app='masa';this.say=null;this.kay=this.alt=this.rs=0;this.yuk=0;this.par=null;this.parT=80;this.gir=-1;this.cag=null;this.cagT=4;this.acik=false;this.k.hidden=true;$('pcSal').hidden=true}
+  sifirla(){this.mini?.bitir(null);this.app='masa';this.say=null;this.kay=this.alt=this.rs=0;this.yuk=0;this.par=null;this.parT=45;this.gir=-1;this.cag=null;this.cagT=4;this.acik=false;this.k.hidden=true;$('pcSal').hidden=true}
   get D(){return this.o.D}
   var(u){return !!this.D.urun[u]}
   ac(){this.acik=true;this.k.hidden=false;document.body.classList.add('pcde');this.ciz()}
@@ -35,18 +34,16 @@ export class Bilgisayar{
   bagYok(){return this.o.net?'':'<div class="kay sfe"><p class="hata">Bağlantı yok.</p></div>'}
   a_diz(){const b=this.bagYok();if(b)return b;const s=this.say;if(this.yuk>0)return'<div class="kay sfe"><p class="yuk">Bağlanıyor<i></i></p></div>';
     if(!s)return`<div class="kay sit">${SITE.map(s=>{const a=this.var('buyutec')&&this.D.ank.find(a=>a.site===s.id&&!this.D.bul[a.n]),w=this.D.saatli[s.id]&&s.w;return`<button data-e="sayfa|${s.id}" class="sim ${this.D.gez[s.id]?'gz':''} ${a?'anh':''}"><em>${sv(SI[s.id])}</em><span>${s.ad}${w?`<small>${s.w.map(q=>`:${String(q[0]).padStart(2,'0')}-:${String(q[1]).padStart(2,'0')}`).join(' ')}</small>`:''}</span></button>`}).join('')}</div>`;
-    const a=this.D.ank.find(a=>a.site===s.id),A=y=>a&&a.yer===y?`<button class="ht ${this.D.bul[a.n]?'al':''}" data-e="al|${a.n}">${a.n}/6: ${a.kod}</button>`:'';
-    const cu=`<div class="cub"><button data-e="geri" aria-label="Geri">${sv(GERI)}</button><span>${s.u}${this.alt?'/alt':''}</span><button data-e="kaynak" class="${this.kay?'se':''}" aria-label="Kaynak kodu">${sv('M8 6l-6 6 6 6M16 6l6 6-6 6M14 4l-4 16')}</button></div>`;
-    if(this.kay)return cu+`<div class="kay kyn"><pre>${this.kod(s,a)}</pre></div>`;
-    if(this.alt)return cu+`<div class="kay sfe"><p>Burayı bulmaman gerekiyordu.</p><p>${A('alt')}</p></div>`;
-    return cu+`<div class="kay sfe s-${s.id}"><div class="rsm" role="button" data-e="resim" aria-label="Sayfadaki resim"><svg viewBox="0 0 120 120">${SIM[s.s]}</svg>${this.rs>2?A('resim'):''}</div><h1>${s.ad}</h1>${s.m.map((p,i)=>`<p>${p}${i===1&&A('metin')?` <small>${A('metin')}</small>`:''}</p>`).join('')}${A('gizli')?`<div class="giz">${A('gizli')}</div>`:''}</div>`}
-  kod(s,a){const h=t=>t.replace(/</g,'&lt;'),r=[`<html lang="tr">`,`<head>`,`  <title>${s.ad}</title>`,`  <meta name="sunucu" content="${s.u}">`,`  <link rel="stil" href="/${s.id}.css">`,`</head>`,`<body class="${s.s}">`,`  <img src="/${s.id}/simge.svg" alt="">`,`  <h1>${s.ad}</h1>`].map(h);
-    s.m.forEach((p,i)=>{r.push(h(`  <p>${p.replace(/<[^>]+>/g,'').slice(0,60)}...</p>`));if(i===0&&a?.yer==='alt')r.push(`  &lt;!-- <button class="ht" data-e="altac">/${s.id}/alt</button> --&gt;`);if(i===1)r.push(h(`  <script src="/${s.id}/say.js"></script>`));if(i===1&&a?.yer==='kaynak')r.push(`  &lt;!-- <button class="ht" data-e="al|${a.n}">${a.n}/6: ${a.kod}</button> --&gt;`)});r.push(h('</body>'),h('</html>'));return r.map((x,i)=>`<i>${i+1}</i>${x}`).join('\n')}
+    const P=this.D.ank.filter(a=>a.site===s.id);
+    const cu=`<div class="cub"><button data-e="geri" aria-label="Geri">${sv(GERI)}</button><span>${s.u}</span><button data-e="kaynak" class="${this.kay?'se':''}" aria-label="Kaynak kodu">${sv('M8 6l-6 6 6 6M16 6l6 6-6 6M14 4l-4 16')}</button></div>`;
+    if(this.kay)return cu+`<div class="kay kyn"><pre>${this.kod(s)}</pre></div>`;
+    return cu+`<div class="kay sfe s-${s.id}"><div class="rsm" role="button" data-e="resim" aria-label="Sayfadaki resim"><svg viewBox="0 0 120 120">${SIM[s.s]}</svg></div><h1>${s.ad}</h1>${s.m.map(p=>`<p>${p}</p>`).join('')}${P.length?`<div class="prc">${P.map(a=>`<button class="ht ${this.D.bul[a.n]?'al':''}" data-e="al|${a.n}"><b>${a.n}</b>${a.kod}</button>`).join('')}</div>`:''}</div>`}
+  kod(s){const h=t=>t.replace(/</g,'&lt;'),r=[`<html lang="tr">`,`<head>`,`  <title>${s.ad}</title>`,`  <meta name="sunucu" content="${s.u}">`,`  <link rel="stil" href="/${s.id}.css">`,`</head>`,`<body class="${s.s}">`,`  <img src="/${s.id}/simge.svg" alt="">`,`  <h1>${s.ad}</h1>`].map(h);
+    s.m.forEach((p,i)=>{r.push(h(`  <p>${p.replace(/<[^>]+>/g,'').slice(0,60)}...</p>`));if(i===1)r.push(h(`  <script src="/${s.id}/say.js"></script>`));});r.push(h('</body>'),h('</html>'));return r.map((x,i)=>`<i>${i+1}</i>${x}`).join('\n')}
   sayfa(id){const s=SITE.find(s=>s.id===id);this.say=s;this.kay=0;this.alt=0;this.rs=0;this.yuk=this.var('anten')?rs(.3,.7):rs(1.2,2.6);this.ciz()}
-  geri(){if(this.alt)this.alt=0;else if(this.kay)this.kay=0;else this.say=null;this.ciz()}
+  geri(){if(this.kay)this.kay=0;else this.say=null;this.ciz()}
   kaynak(){this.kay=this.kay?0:1;this.ciz()}
-  altac(){this.kay=0;this.alt=1;this.ciz()}
-  resim(){this.rs=(this.rs||0)+1;const r=$('pcGov').querySelector('.rsm');r?.classList.remove('kay2');void r?.offsetWidth;r?.classList.add('kay2');if(this.rs===3)this.ciz()}
+  resim(){this.rs=(this.rs||0)+1;const r=$('pcGov').querySelector('.rsm');r?.classList.remove('kay2');void r?.offsetWidth;r?.classList.add('kay2');}
   al(n){const a=this.D.ank[n-1];if(this.D.bul[n])return;this.D.bul[n]=a.kod;ses('onay',.6);S.nota(660,0,.5,.12,'triangle');S.nota(880,.12,.7,.12,'triangle');this.ciz();if(Object.keys(this.D.bul).length===6)setTimeout(()=>this.soz('Altısı da tamam. Şifre penceresinden gönder. Karşıdaki sana başka bir düğme de gösterecek. Ona basma.'),1500)}
   a_mes(){return`<div class="kay sfe msj">${this.D.mes.map(c=>`<p><b>Neriman</b><small>${c.t}</small><br>${c.m}</p>`).join('')||'<p>Mesaj yok.</p>'}</div>`}
   a_mar(){const b=this.bagYok();if(b)return b;const D=this.D;return`<div class="kay sfe"><ul class="mr">${URUN.map(u=>{const v=D.urun[u.id]&&!u.t,y=D.yolda.includes(u.id);return`<li><em>${sv(UI[u.i])}</em><div><b>${u.ad}</b><p>${u.a}</p></div>${v?'<span>Sende</span>':y?'<span>Yolda</span>':`<button class="bt" data-e="satinal|${u.id}" ${D.coin<u.f?'disabled':''}>${u.f}</button>`}</li>`}).join('')}</ul></div>`}
@@ -76,6 +73,6 @@ export class Bilgisayar{
     if(this.app==='alg'&&this.acik){const g=$('nok');if(g)g.innerHTML=o.izler().map(([x,z,k])=>`<circle class="${k}" cx="${x}" cy="${z}" r=".32"/>`).join('')}
     if(this.gir>=0){this.gir+=dt/10;if(this.app==='kap'&&this.acik){const e=$('pcGov').querySelector('.ilr i');if(e)e.style.width=Math.min(100,this.gir*100)+'%'}if(this.gir>=1){this.gir=-1;o.kesmeBitti();return}}
     if(this.mini)this.mini.guncelle(dt);
-    else if(!o.sakin){if(this.par){this.par.t-=dt;const e=$('psr');if(e)e.style.transform=`scaleX(${Math.max(0,this.par.t/15)})`;if(this.par.t<=0){this.par=null;$('pcSal').hidden=true;this.parKayip()}}else if((this.parT-=dt)<=0){this.parT=(rs(85,125)-o.saatNo()*10)*(this.var('suz')?1.8:1);this.parazit()}}
+    else if(!o.sakin){if(this.par){this.par.t-=dt;const e=$('psr');if(e)e.style.transform=`scaleX(${Math.max(0,this.par.t/15)})`;if(this.par.t<=0){this.par=null;$('pcSal').hidden=true;this.parKayip()}}else if((this.parT-=dt)<=0){this.parT=(rs(55,80)-o.saatNo()*6)*(this.var('suz')?1.8:1);this.parazit()}}
   }
 }

@@ -12,7 +12,6 @@ export function uyan(){if(ac){if(ac.state!=='running')ac.resume().catch(()=>{});
   {// Liman dalgası ve soğutucu uğultusu da burada üretilir
     const R=44100,ek=2205,uc=(ad,n,f)=>{const b=ac.createBuffer(1,n+ek,R),d=b.getChannelData(0);f(d,n+ek);for(let i=0;i<ek;i++){const t=i/ek;d[n+i]=d[n+i]*(1-t)+d[i]*t}J[ad]=[0,0,n];B[ad]=b},T=Math.PI*2;
     uc('deniz',R*8,(d,m)=>{let a=0,c=0;for(let i=0;i<m;i++){const t=i/R,s=.5+.5*Math.sin(T*t/4),k=.5+.5*Math.sin(T*t/8+1.3),r=Math.random()*2-1;a+=(r-a)*(.02+.16*s*s);c+=(a-c)*.006;d[i]=(a-c)*(.18+.75*s*s*(.45+.55*k))}});
-    uc('yagmurIc',R*6,(d,m)=>{let a=0,b=0,c=0;for(let i=0;i<m;i++){a+=((Math.random()*2-1)-a)*.035;b+=(a-b)*.035;c+=(b-c)*.002;d[i]=(b-c)*3.2}});
     uc('ugultu',R*2,(d,m)=>{let a=0;for(let i=0;i<m;i++){const t=i/R;a+=((Math.random()*2-1)-a)*.06;d[i]=.16*Math.sin(T*100*t)+.07*Math.sin(T*200*t+1)+.03*Math.sin(T*300*t)+a*.28}})}
   // Önce kısa sesler çözülür, müzik arkadan
   const K=Object.keys(J).filter(k=>J[k][1]).sort((a,b)=>J[a][1]-J[b][1]);let i=0;const s=()=>{const k=K[i++];if(!k)return;const[o,l]=J[k];const bit=()=>s();ac.decodeAudioData(ham.slice(o,o+l),x=>{B[k]=x;if(bek[k]){const f=bek[k];delete bek[k];f()}bit()},bit)};for(let q=0;q<4;q++)s()}
