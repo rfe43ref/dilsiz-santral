@@ -110,6 +110,6 @@ export function kur(sahne){
   // Ekran ışığı ve monitör yüzü
   const ek=new THREE.Mesh(new THREE.PlaneGeometry(.49,.285),new THREE.MeshBasicMaterial({color:0x4d86a8}));ek.position.set(-1.95,1.225,5.225);ek.rotation.y=P;sahne.add(ek);kapilar.ekran=ek;
   // Yağmur
-  const N=900,rp=new Float32Array(N*6);for(let i=0;i<N;i++){const x=Math.random()*28-14,y=Math.random()*9,Z=Math.random()<.35?6.4+Math.random()*9:-6.7-Math.random()*20;rp.set([x,y,Z,x+.03,y+.42,Z],i*6)}const rg=new THREE.BufferGeometry();rg.setAttribute('position',new THREE.BufferAttribute(rp,3));const ra=new THREE.LineSegments(rg,new THREE.LineBasicMaterial({color:0x8fa3b5,transparent:true,opacity:.2,depthWrite:false}));ra.frustumCulled=false;sahne.add(ra);kapilar.yagmur=ra;
+  const N=900,rp=new Float32Array(N*6);for(let i=0;i<N;i++){const x=Math.random()*28-14,y=Math.random()*9,Z=Math.random()<.35?8.2+Math.random()*9:-7.6-Math.random()*19;rp.set([x,y,Z,x+.03,y+.3,Z],i*6)}const rg=new THREE.BufferGeometry();rg.setAttribute('position',new THREE.BufferAttribute(rp,3));const ra=new THREE.LineSegments(rg,new THREE.LineBasicMaterial({color:0x8fa3b5,transparent:true,opacity:.13,depthWrite:false}));ra.frustumCulled=false;sahne.add(ra);kapilar.yagmur=ra;
   return{pk}}
 export function yagmur(dt){const a=kapilar.yagmur.geometry.attributes.position,p=a.array;for(let i=0;i<p.length;i+=6){p[i+1]-=dt*11;p[i+4]-=dt*11;if(p[i+1]<-.1){p[i+1]+=9;p[i+4]+=9}}a.needsUpdate=true}
