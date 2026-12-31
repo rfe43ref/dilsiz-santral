@@ -6,7 +6,7 @@ export async function yukle(ek){J=await getir('./veri/ses.json'+ek);ham=await ge
 // İlk dokunuşta çağrılır
 export function uyan(){if(ac){if(ac.state!=='running')ac.resume().catch(()=>{});return}const A=window.AudioContext||window.webkitAudioContext;if(!A||!ham)return;try{ac=new A({latencyHint:'interactive'})}catch{return}
   try{if(navigator.audioSession)navigator.audioSession.type=karisik?'ambient':'playback'}catch{}
-  ana=ac.createGain();const c=ac.createDynamicsCompressor();c.threshold.value=-14;c.ratio.value=5;ana.connect(c);c.connect(ac.destination);fx=ac.createGain();fx.connect(ana);mz=ac.createGain();mz.connect(ana);yankı=ac.createConvolver();const n=ac.sampleRate*1.1|0,b=ac.createBuffer(2,n,ac.sampleRate);for(let k=0;k<2;k++){const d=b.getChannelData(k);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,3.2)}yankı.buffer=b;const yg=ac.createGain();yg.gain.value=.22;yankı.connect(yg);yg.connect(ana);seviye();ac.resume().catch(()=>{});
+  ana=ac.createGain();const c=ac.createDynamicsCompressor();c.threshold.value=-14;c.ratio.value=5;ana.connect(c);c.connect(ac.destination);cA=ac.createAnalyser();cA.fftSize=512;cB=new Float32Array(512);c.connect(cA);fx=ac.createGain();fx.connect(ana);mz=ac.createGain();mz.connect(ana);yankı=ac.createConvolver();const n=ac.sampleRate*1.1|0,b=ac.createBuffer(2,n,ac.sampleRate);for(let k=0;k<2;k++){const d=b.getChannelData(k);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,3.2)}yankı.buffer=b;const yg=ac.createGain();yg.gain.value=.22;yankı.connect(yg);yg.connect(ana);seviye();ac.resume().catch(()=>{});
   {// Yağmur sesi burada üretilir
     const n=44100*4,b=ac.createBuffer(1,n+2205,44100),d=b.getChannelData(0);let a=0,c=0;for(let i=0;i<n+2205;i++){const r=Math.random()*2-1;a+=(r-a)*.35;c+=(a-c)*.04;d[i]=(a-c)*.34}for(let q=0;q<520;q++){const o=Math.random()*(n-900)|0,h=.05+Math.random()*.16,w=.05+Math.random()*.16;for(let i=0;i<700;i++)d[o+i]+=Math.sin(i*w)*h*Math.exp(-i/110)}for(let i=0;i<2205;i++){const t=i/2205;d[n+i]=d[n+i]*(1-t)+d[i]*t}J.yagmur=[0,0,n];B.yagmur=b}
   {// Liman dalgası ve soğutucu uğultusu da burada üretilir
@@ -16,6 +16,9 @@ export function uyan(){if(ac){if(ac.state!=='running')ac.resume().catch(()=>{});
   // Önce kısa sesler çözülür, müzik arkadan
   const K=Object.keys(J).filter(k=>J[k][1]).sort((a,b)=>J[a][1]-J[b][1]);let i=0;const s=()=>{const k=K[i++];if(!k)return;const[o,l]=J[k];const bit=()=>s();ac.decodeAudioData(ham.slice(o,o+l),x=>{B[k]=x;if(bek[k]){const f=bek[k];delete bek[k];f()}bit()},bit)};for(let q=0;q<4;q++)s()}
 const bek={};
+// Oyunun o an çıkardığı ses düzeyi; mikrofon bunu ayıklamak için bakar
+let cA=null,cB=null;export function cikis(){if(!cA||ac.state!=='running')return 0;cA.getFloatTimeDomainData(cB);let q=0;for(const v of cB)q+=v*v;return Math.sqrt(q/cB.length)}
+export function mikKipi(v){try{if(navigator.audioSession)navigator.audioSession.type=v?'play-and-record':karisik?'ambient':'playback'}catch{}if(!v&&ac&&ac.state!=='running')ac.resume().catch(()=>{})}
 export function seviye(){if(!ac)return;fx.gain.value=ayar.ses;mz.gain.value=ayar.muzik*.55}
 export const dinle=(x,z,yon)=>{kul.x=x;kul.z=z;kul.yon=yon};
 const yer=(x,z,m)=>{const dx=x-kul.x,dz=z-kul.z,d=Math.hypot(dx,dz),c=Math.cos(kul.yon),s=Math.sin(kul.yon);return{d,g:Math.max(0,1-d/m)**1.6,p:d<.3?0:Math.max(-.85,Math.min(.85,(dx*c-dz*s)/d))}};
